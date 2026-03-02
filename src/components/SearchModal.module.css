@@ -1,0 +1,178 @@
+.overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    animation: fadeIn 0.2s ease-out forwards;
+}
+
+.modal {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: var(--bg-primary);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.searchBar {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+    height: 80px;
+}
+
+.searchIcon {
+    color: var(--text-secondary);
+    margin-right: 1.5rem;
+}
+
+.input {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.input::placeholder {
+    color: var(--text-secondary);
+    opacity: 0.5;
+}
+
+.closeBtn {
+    height: 80px;
+    padding: 0 5%;
+    color: var(--text-secondary);
+    transition: color var(--tr-fast), transform var(--tr-smooth);
+}
+
+.closeBtn:hover {
+    color: var(--text-primary);
+    transform: rotate(90deg);
+}
+
+.resultsContainer {
+    padding: 3rem 5%;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.emptyState {
+    text-align: center;
+    padding: 3rem 0;
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+}
+
+.suggestion {
+    display: block;
+    margin-top: 1rem;
+    font-size: 1rem;
+    opacity: 0.7;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 2rem;
+}
+
+.resultCard {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+}
+
+.imageWrapper {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+}
+
+.image {
+    object-fit: cover;
+    mix-blend-mode: multiply;
+    transition: transform var(--tr-smooth);
+}
+
+.resultCard:hover .image {
+    transform: scale(1.08);
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.brand {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary);
+}
+
+.name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.2;
+}
+
+.price {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 1200px) {
+    .grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .input {
+        font-size: 1.5rem;
+    }
+}

@@ -1,0 +1,190 @@
+.pageContainer {
+    padding-top: calc(var(--nav-height) + 2rem);
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+    padding-bottom: 6rem;
+}
+
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 var(--container-pad);
+}
+
+.backButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 2rem;
+    transition: color var(--tr-fast);
+}
+
+.backButton:hover {
+    color: var(--text-primary);
+}
+
+.productLayout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: flex-start;
+}
+
+.imageGallery {
+    position: sticky;
+    top: calc(var(--nav-height) + 2rem);
+}
+
+.mainImageContainer {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    background-color: var(--card-bg);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.mainImage {
+    object-fit: cover;
+    mix-blend-mode: multiply;
+}
+
+.productDetails {
+    padding-top: 1rem;
+}
+
+.brand {
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.title {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 2rem;
+}
+
+.description {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Add To Cart Client Component Styles */
+.actionsContainer {
+    margin-bottom: 3rem;
+}
+
+.sizeSelector {
+    margin-bottom: 2rem;
+}
+
+.sizeHeader {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.sizeGrid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.75rem;
+}
+
+.sizeBtn {
+    border: 1px solid var(--border-color);
+    background: transparent;
+    padding: 1rem 0;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 4px;
+    transition: all var(--tr-fast);
+}
+
+.sizeBtn:hover {
+    border-color: var(--text-primary);
+}
+
+.sizeBtnSelected {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    border-color: var(--text-primary);
+}
+
+.addToCartBtn {
+    width: 100%;
+    padding: 1.2rem;
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 1.125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: 4px;
+    transition: background var(--tr-fast);
+}
+
+.addToCartBtn:hover {
+    background: var(--accent);
+}
+
+.policies {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.policyItem {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.policyItem strong {
+    color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+    .productLayout {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .imageGallery {
+        position: relative;
+        top: 0;
+    }
+
+    .title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .sizeGrid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

@@ -1,66 +1,57 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import Hero from "@/components/Hero";
+import ProductCarousel from "@/components/ProductCarousel";
+import CategoryGrid from "@/components/CategoryGrid";
+import ScrollVideo from "@/components/ScrollVideo";
+
+import { products } from "@/data/products";
+
+// Use the central data store to populate the carousels
+const newArrivals = products.slice(0, 12);
+const trending = products.slice(12, 25);
+
+// Slide configurations for dynamic theming
+const heroSlidesData = [
+  {
+    url: "/hero1.png",
+    urlMobile: "/hero1-mobile.png",
+    bgDark: "#20262e", // Slate blue/navy
+    accent: "#a5b9c9", // Icy blue
+    accentHover: "#8da4b6",
+    title: "AIR FORCE 1",
+    subtitle: "The timeless classic reborn in pure white. Clean slate aesthetics."
+  },
+  {
+    url: "/hero2.png",
+    urlMobile: "/hero2-mobile.png",
+    bgDark: "#1a1614", // Warm dark tone
+    accent: "#d65a31", // Vibrant red/orange accent
+    accentHover: "#a84523",
+    title: "JORDAN RETRO HIGHS",
+    subtitle: "Hard-court heritage and streetwear royalty. Step into the legend."
+  },
+  {
+    url: "/hero3.png",
+    urlMobile: "/hero3-mobile.png",
+    bgDark: "#09090b", // Deep black/olive
+    accent: "#5e6b56", // Olive green
+    accentHover: "#4a5444",
+    title: "TACTICAL RUNNER",
+    subtitle: "Form follows function. Stealth mode activated for the urban explorer."
+  }
+];
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>To get started, edit the page.tsx file.</h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <Hero heroSlides={heroSlidesData} />
+      <ProductCarousel title="New Arrival" products={newArrivals} />
+      <CategoryGrid />
+      <ScrollVideo
+        title="Collab Room"
+        subtitle="Exclusive drops and limited edition partnerships. Rotate into the future."
+        imageUrl="/hero1.png"
+      />
+      <ProductCarousel title="Trending" products={trending} />
+    </>
   );
 }

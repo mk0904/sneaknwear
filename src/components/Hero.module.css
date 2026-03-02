@@ -1,0 +1,152 @@
+.hero {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    /* Covers the complete viewport */
+    min-height: 100vh;
+    max-width: 100%;
+    overflow: hidden;
+    background-color: var(--bg-dark);
+    /* Fallback */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.heroImageContainer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.heroImage {
+    object-fit: cover;
+    object-position: center;
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    z-index: 2;
+}
+
+.content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 var(--container-pad);
+    color: var(--text-light);
+}
+
+.title {
+    font-size: 5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+    max-width: 600px;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    max-width: 500px;
+    opacity: 0.9;
+}
+
+.ctaBtn {
+    background-color: var(--accent);
+    color: var(--text-light);
+    padding: 1rem 3rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 0;
+    transition: all var(--tr-smooth);
+}
+
+.ctaBtn:hover {
+    background-color: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(255, 59, 48, 0.3);
+}
+
+/* Controls */
+.navArrows {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 2rem;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.arrowBtn {
+    pointer-events: auto;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.5);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+    transition: background-color var(--tr-fast);
+}
+
+.arrowBtn:hover {
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.mobileOnly {
+    display: none !important;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: 60vh;
+        align-items: flex-end;
+        /* Align the flex-box item (.content) to the bottom */
+    }
+
+    .content {
+        padding-bottom: 5rem;
+        /* Push it up to avoid overlapping with arrows */
+    }
+
+    .title {
+        font-size: 3rem;
+    }
+
+    .subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .overlay {
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.3) 50%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .desktopOnly {
+        display: none !important;
+    }
+
+    .mobileOnly {
+        display: block !important;
+    }
+}

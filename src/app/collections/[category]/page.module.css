@@ -1,0 +1,25 @@
+.pageContainer {
+    padding-top: calc(var(--nav-height) + 2rem);
+    min-height: 100vh;
+    background-color: var(--bg-primary);
+}
+
+.header {
+    text-align: center;
+    padding: 4rem var(--container-pad);
+    background-color: var(--bg-secondary);
+    margin-bottom: 4rem;
+}
+
+.title {
+    font-size: 3.5rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    color: var(--text-secondary);
+}
