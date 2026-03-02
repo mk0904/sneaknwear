@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import styles from "./Hero.module.css";
 
@@ -93,9 +94,9 @@ export default function Hero({ heroSlides = [] }: { heroSlides?: HeroSlideData[]
                 <p className={`${styles.subtitle} animate-fade-in`} style={{ animationDelay: "0.2s" }} key={`subtitle-${currentSlide}`}>
                     {heroSlides[currentSlide]?.subtitle || "Experience the latest in performance engineering and streetwear aesthetics."}
                 </p>
-                <button className={`${styles.ctaBtn} animate-fade-in`} style={{ animationDelay: "0.4s" }} key={`btn-${currentSlide}`}>
+                <Link href="/collections/all" className={`${styles.ctaBtn} animate-fade-in`} style={{ animationDelay: "0.4s" }} key={`btn-${currentSlide}`}>
                     Shop Now
-                </button>
+                </Link>
             </div>
 
             {heroSlides.length > 1 && (

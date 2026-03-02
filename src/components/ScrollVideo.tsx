@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import styles from "./ScrollVideo.module.css";
 
 interface ScrollVideoProps {
@@ -75,7 +76,7 @@ export default function ScrollVideo({ imageUrl, title, subtitle }: ScrollVideoPr
                 <div className={styles.content}>
                     <h2 className={styles.title}>{title}</h2>
                     <p className={styles.subtitle}>{subtitle}</p>
-                    <button className={styles.btn}>Explore Drop</button>
+                    <Link href="/collections/all" className={styles.btn}>Explore Drop</Link>
                 </div>
             </div>
         </section>
