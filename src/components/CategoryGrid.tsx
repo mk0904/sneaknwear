@@ -6,17 +6,17 @@ import styles from "./CategoryGrid.module.css";
 const categories = [
     {
         name: "Running",
-        href: "/running",
+        href: "/collections/running",
         imageUrl: "/cat-running.png",
     },
     {
         name: "Basketball",
-        href: "/basketball",
+        href: "/collections/basketball",
         imageUrl: "/cat-basketball.png",
     },
     {
         name: "Classics",
-        href: "/classics",
+        href: "/collections/classics",
         imageUrl: "/cat-classics.png",
     },
 ];
